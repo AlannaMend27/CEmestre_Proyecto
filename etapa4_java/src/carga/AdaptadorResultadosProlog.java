@@ -1,12 +1,12 @@
-package cemestre.carga;
+package carga;
 
-import cemestre.json.JsonException;
-import cemestre.json.LectorJson;
-import cemestre.json.NodoJson;
-import cemestre.modelo.Catalogo;
-import cemestre.modelo.Combinacion;
-import cemestre.modelo.Grupo;
-import cemestre.modelo.Razon;
+import json.JsonException;
+import json.LectorJson;
+import json.NodoJson;
+import modelo.Catalogo;
+import modelo.Combinacion;
+import modelo.Grupo;
+import modelo.Razon;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;

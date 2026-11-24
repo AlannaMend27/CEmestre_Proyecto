@@ -1,4 +1,4 @@
-package cemestre.json;
+package json;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

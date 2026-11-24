@@ -1,4 +1,4 @@
-package cemestre.json;
+package json;
 
 import java.util.ArrayList;
 import java.util.List;

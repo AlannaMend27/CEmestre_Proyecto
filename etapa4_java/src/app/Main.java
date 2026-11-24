@@ -1,14 +1,14 @@
-package cemestre.app;
+package app;
 
-import cemestre.carga.AdaptadorCatalogoC;
-import cemestre.carga.AdaptadorResultadosProlog;
-import cemestre.carga.DatosInvalidosException;
-import cemestre.carga.FuenteCombinaciones;
-import cemestre.json.JsonException;
-import cemestre.modelo.BloqueHorario;
-import cemestre.modelo.Catalogo;
-import cemestre.modelo.Combinacion;
-import cemestre.modelo.Grupo;
+import carga.AdaptadorCatalogoC;
+import carga.AdaptadorResultadosProlog;
+import carga.DatosInvalidosException;
+import carga.FuenteCombinaciones;
+import json.JsonException;
+import modelo.BloqueHorario;
+import modelo.Catalogo;
+import modelo.Combinacion;
+import modelo.Grupo;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

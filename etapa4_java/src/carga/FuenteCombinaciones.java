@@ -1,6 +1,6 @@
-package cemestre.carga;
+package carga;
 
-import cemestre.modelo.Combinacion;
+import modelo.Combinacion;
 import java.io.IOException;
 import java.util.List;
 

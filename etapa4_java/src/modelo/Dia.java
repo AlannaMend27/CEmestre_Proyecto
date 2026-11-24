@@ -1,4 +1,4 @@
-package cemestre.modelo;
+package modelo;
 
 import java.text.Normalizer;
 

@@ -1,4 +1,4 @@
-package cemestre.json;
+package json;
 
 /** Error al leer o interpretar un JSON. */
 public class JsonException extends RuntimeException {

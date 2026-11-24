@@ -1,10 +1,10 @@
-package cemestre.carga;
+package carga;
 
-import cemestre.modelo.Razon;
-import cemestre.modelo.RazonArea;
-import cemestre.modelo.RazonBalance;
-import cemestre.modelo.RazonIncompatibilidad;
-import cemestre.modelo.SinRazon;
+import modelo.Razon;
+import modelo.RazonArea;
+import modelo.RazonBalance;
+import modelo.RazonIncompatibilidad;
+import modelo.SinRazon;
 import java.util.List;
 
 /**
