@@ -4,22 +4,22 @@ import carga.AdaptadorCatalogoC;
 import carga.AdaptadorResultadosProlog;
 import carga.DatosInvalidosException;
 import carga.FuenteCombinaciones;
+import controlador.ListaCombinaciones;
+import criterios.FabricaCriterios;
 import json.JsonException;
-import modelo.BloqueHorario;
 import modelo.Catalogo;
 import modelo.Combinacion;
-import modelo.Grupo;
+import vista.VentanaPrincipal;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
 /**
- * Punto de entrada. Uso: java -jar cemestre.jar [resultados.json] [catalogo.json]
- * Por ahora solo carga los datos y muestra un resumen en consola; la interfaz
- * grafica se agrega sobre esta misma carga.
+ * Punto de entrada. Uso: java -jar cemestre.jar [resultados.json catalogo.json]
+ * Carga los datos de Prolog y de C y abre la ventana.
  */
 public final class Main {
     private static final String RESULTADOS_DEFECTO = "ArchivosEntrada/resultados.json";
@@ -44,40 +44,22 @@ public final class Main {
         try {
             Catalogo cat = new AdaptadorCatalogoC().cargar(catalogo);
             FuenteCombinaciones fuente = new AdaptadorResultadosProlog(resultados, cat);
-            mostrarResumen(fuente.cargar(), cat);
+            List<Combinacion> combinaciones = fuente.cargar();
+            ListaCombinaciones lista =
+                    new ListaCombinaciones(combinaciones, FabricaCriterios.criteriosDisponibles().get(0));
+            SwingUtilities.invokeLater(() -> abrirVentana(lista));
         } catch (IOException | JsonException | DatosInvalidosException e) {
             System.err.println("Error al cargar los datos: " + e.getMessage());
             System.exit(1);
         }
     }
 
-    private static void mostrarResumen(List<Combinacion> combinaciones, Catalogo cat) {
-        long validas = combinaciones.stream().filter(Combinacion::cumple).count();
-        System.out.println("Catálogo: " + cat.cantidadCursos() + " cursos, " + cat.cantidadGrupos() + " grupos");
-        System.out.println("Combinaciones: " + combinaciones.size()
-                + " (válidas: " + validas + ", rechazadas: " + (combinaciones.size() - validas) + ")");
-        if (combinaciones.isEmpty()) {
-            return;
+    private static void abrirVentana(ListaCombinaciones lista) {
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            // si no se puede, se usa el aspecto por defecto de Java
         }
-        Combinacion ejemplo = combinaciones.stream().filter(c -> !c.cumple()).findFirst()
-                .orElse(combinaciones.get(0));
-        System.out.println();
-        System.out.println(ejemplo);
-        List<Entrada> entradas = new ArrayList<>();
-        for (Grupo g : ejemplo.getGrupos()) {
-            for (BloqueHorario b : g.getBloques()) {
-                entradas.add(new Entrada(g, b));
-            }
-        }
-        entradas.sort(Comparator.comparing((Entrada e) -> e.bloque.getDia())
-                .thenComparingInt(e -> e.bloque.getInicioMin()));
-        for (Entrada e : entradas) {
-            System.out.printf("  %-10s %s-%s  %s G%s  %s%n", e.bloque.getDia().etiqueta(),
-                    e.bloque.inicioTexto(), e.bloque.finTexto(), e.grupo.getCurso().getCodigo(),
-                    e.grupo.getNumeroGrupo(), e.grupo.getCurso().getNombre());
-        }
-    }
-
-    private record Entrada(Grupo grupo, BloqueHorario bloque) {
+        new VentanaPrincipal(lista).setVisible(true);
     }
 }
