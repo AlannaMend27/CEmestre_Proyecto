@@ -16,7 +16,7 @@
   <build>
     <finalName>cemestre</finalName>
     <sourceDirectory>src</sourceDirectory>
-    <testSourceDirectory>pruebas</testSourceDirectory>
+    <testSourceDirectory>ArchivosPrueba</testSourceDirectory>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>

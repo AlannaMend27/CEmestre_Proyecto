@@ -1,11 +1,12 @@
 package carga;
 
+import java.util.List;
+
 import modelo.Razon;
 import modelo.RazonArea;
 import modelo.RazonBalance;
 import modelo.RazonIncompatibilidad;
 import modelo.SinRazon;
-import java.util.List;
 
 /**
  * Patron Factory: crea la subclase de Razon que corresponde al campo "regla"

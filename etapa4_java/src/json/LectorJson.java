@@ -10,10 +10,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Lector de JSON sin dependencias externas (asi el .jar corre con java -jar sin
- * librerias). Solo lo usan los adaptadores de carga; el resto del sistema
- * trabaja con el modelo de dominio.
- */
+Lector de JSON sin dependencias externas. Solo lo usan los adaptadores de carga.
+**/
+
 public final class LectorJson {
     private final String texto;
     private int pos;
