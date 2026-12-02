@@ -14,3 +14,8 @@ Thumbs.db
 
 .vscode/ipch/
 .vscode/*.log
+
+etapa4_java/out/
+etapa4_java/cemestre.jar
+etapa4_java/target/
+*.class
